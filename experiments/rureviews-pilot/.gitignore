@@ -1,0 +1,8 @@
+.venv/
+cache/
+reviews.csv
+*.log
+__pycache__/
+results/*.joblib
+
+results/finetuning/*.pt

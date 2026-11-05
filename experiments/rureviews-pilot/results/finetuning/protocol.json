@@ -1,0 +1,24 @@
+{
+  "model": "cointegrated/rubert-tiny2",
+  "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "max_epochs": 8,
+  "batch_size": 16,
+  "max_length": 256,
+  "encoder_lr": 2e-05,
+  "head_lr": 0.001,
+  "weight_decay": 0.01,
+  "loss": "BCEWithLogitsLoss; pos_weight=(n-pos)/pos on train only",
+  "head": "normalized CLS -> dropout(0.1) -> Linear(312,5)",
+  "selection": "best validation macro-F1 over epochs and common threshold .1:.1:.9; earliest epoch/threshold on ties",
+  "test_reference": "fixed Qwen pseudo-labels; same 65 published test objects",
+  "device": "CPU, 4 torch threads",
+  "python": "3.13.3",
+  "torch": "2.15.0",
+  "sample_sha256": "817cc5bbad788b49e4ef7ee7edc785a4934ea4335c63be5f3eba787d098ba87a",
+  "teacher_sha256": "7d7bb70b3c5daa4caf669d2b3373991a5a6bdb094b856531edff6a27da2a5f93"
+}

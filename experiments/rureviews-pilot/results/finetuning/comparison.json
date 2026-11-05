@@ -1,0 +1,8 @@
+{
+  "delta_mean_macro_f1": 0.0026064048394740524,
+  "paired_object_bootstrap_mean_delta_95ci": [
+    -0.03936374461837592,
+    0.0386144528544595
+  ],
+  "note": "Fixed three selected models per variant; resampled 65 test objects. Training variability shown separately as sample SD, n=3."
+}
