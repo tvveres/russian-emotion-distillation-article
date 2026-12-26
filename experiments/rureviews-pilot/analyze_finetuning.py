@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 p=Path('results/finetuning');protocol=json.loads((p/'protocol.json').read_text());runs=json.loads((p/'metrics.json').read_text());preds=json.loads((p/'predictions.json').read_text());summary=json.loads((p/'summary.json').read_text());baseline=json.loads(Path('results/metrics.json').read_text())
-labels=['joy','sadness','surprise','fear','anger'];seeds=protocol['seeds'];modes=['frozen_head','full_finetune'];names=['Только выходной слой','Дообучение энкодера и слоя']
+labels=['joy','sadness','surprise','fear','anger'];seeds=protocol['seeds'];modes=['frozen_head','full_finetune'];names=['Только выходной слой','Энкодер и выходной слой']
 rows=json.loads(Path('results/sample.json').read_text());teacher={r['id']:r for r in map(json.loads,Path('results/teacher.jsonl').read_text().splitlines())};test=[r for r in rows if r['split']=='test' and teacher[r['id']]['valid']];yy=np.array([[int(l in teacher[r['id']]['labels']) for l in labels] for r in test])
 for file,key in [('results/sample.json','sample_sha256'),('results/teacher.jsonl','teacher_sha256')]:assert hashlib.sha256(Path(file).read_bytes()).hexdigest()==protocol[key]
 for run,pr in zip(runs,preds):
@@ -54,7 +54,7 @@ for mode, name, c in zip(modes, names, colors):
         ax.set_xlabel('Эпоха')
         ax.set_xticks(x)
 axes[0].set_title('Потери при обучении', fontsize=14)
-axes[1].set_title('Макро-F1 на проверочной выборке', fontsize=13)
+axes[1].set_title('Проверка по эмоциям', fontsize=13)
 axes[1].set_ylim(0, 1)
 save(fig, 'learning_curves.png')
 
@@ -72,7 +72,7 @@ for i, (mode, name, c) in enumerate(zip(modes, names, colors)):
     for j, v in enumerate(means):
         ax.text(centers[j], max(vals[:, j].max(), v+sd[j])+.04,
                 f'{v:.3f}'.replace('.', ','), ha='center', fontsize=12)
-ax.set_xticks(x, ['Макро-F1', 'Микро-F1', 'Полное совпадение'])
+ax.set_xticks(x, ['По эмоциям', 'По меткам', 'Полное совпадение'])
 ax.set_ylim(0, 1)
 save(fig, 'finetuning_comparison.png')
 print('VERIFIED: 6 runs, unchanged data, validation-only epoch selection, encoder weights changed only in full finetune.');print(json.dumps(summary,ensure_ascii=False,indent=2));print(comparison)

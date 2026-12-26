@@ -19,7 +19,7 @@ plt.rcParams.update({
     'xtick.major.pad': 7, 'ytick.major.pad': 7, 'legend.frameon': False,
 })
 keys = ['tfidf_word', 'tfidf_char', 'rubert_frozen']
-titles = ['Словесный TF-IDF', 'Символьный TF-IDF', 'ruBERT']
+titles = ['Слова', 'Символы', 'Энкодер']
 colors = ['#336896', '#d08347', '#27715e']
 
 
@@ -88,7 +88,7 @@ values = [m[k]['macro_f1'] for k in keys]
 ax.barh(titles, values, color=colors, height=.54)
 ax.invert_yaxis()
 ax.set_xlim(0, .86)
-ax.set_xlabel('Макро-F1 относительно меток Qwen')
+ax.set_xlabel('Среднее по пяти эмоциям')
 for i, (v, k) in enumerate(zip(values, keys)):
     lo, hi = m[k]['bootstrap_macro_f1_95ci']
     ax.errorbar(v, i, xerr=[[v-lo], [hi-v]], fmt='none', ecolor='#222', capsize=5)
@@ -107,7 +107,7 @@ for j, k in enumerate(keys):
 ax.set_xticks(x, [f'{name}\n({audit["per_split"]["test"]["counts"][l]})'
                   for name, l in zip(names, labels)])
 ax.set_ylim(0, 1)
-ax.set_ylabel('F1-мера')
+ax.set_ylabel('Среднее гармоническое')
 ax.legend(loc='lower center', bbox_to_anchor=(.5, 1), ncol=3, columnspacing=1.1)
 grid(ax)
 save(fig, 'per_emotion.png')
@@ -123,7 +123,7 @@ ax.scatter(p95, ypos, color='#b65440', marker='|', s=190, linewidth=2.2,
 for i, v in enumerate(med):
     ax.annotate(f'{v:.2f}'.replace('.', ','), (v, i), xytext=(0, 8),
                 textcoords='offset points', ha='center', fontsize=12)
-ax.set_yticks(ypos, titles + ['Qwen'])
+ax.set_yticks(ypos, titles + ['Языковая модель'])
 ax.set_xscale('log')
 ax.set_xlim(.2, 1200)
 ax.set_ylim(3.5, -.8)
